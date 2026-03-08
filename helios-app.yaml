@@ -1,0 +1,34 @@
+apiVersion: app.helios.io/v1alpha1
+kind: HeliosApp
+metadata:
+  name: Test Helios 1
+  namespace: default
+spec:
+  description: "Managed by Helios Operator"
+  owner: group:default/helios-platform-team
+  
+  # Required Git/Docker Info
+  imageRepo: phamhoangkha1403/Test Helios 1
+  gitRepo: "https://github.com/NgocAnhDo26/test-helios-1.git"
+  gitopsRepo: https://github.com/NgocAnhDo26/test-helios-1-gitops
+  gitopsPath: "apps/Test Helios 1"
+  port: 8080
+  replicas: 1
+  testCommand: npm install && npm test
+  
+  components:
+    - name: Test Helios 1-backend
+      type: web-service
+      properties:
+        image: phamhoangkha1403/Test Helios 1:latest
+        port: 8080
+        replicas: 1
+        env:
+          - name: NODE_ENV
+            value: "production"
+      traits:
+        - type: service
+          properties:
+            port: 8080
+            targetPort: 8080
+
